@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: terabox-dlink-resolver
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --workers 1 --threads 8 --timeout 120 --bind 0.0.0.0:$PORT
+    envVars:
+      - key: NDUS_COOKIE
+        sync: false          # your account cookie (required)
+      - key: API_KEY
+        sync: false          # protect the endpoint (recommended)
+      - key: PUBLIC_BASE
+        sync: false          # e.g. https://yourapp.onrender.com -> absolute links in /create
+      - key: MIN_INTERVAL
+        value: "2.0"
+      - key: CACHE_TTL
+        value: "28200"
